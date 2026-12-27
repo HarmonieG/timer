@@ -1,7 +1,8 @@
 // Service worker : permet d'ouvrir l'app sans réseau.
-// Les appels à l'API GitHub ne passent jamais par le cache.
-const CACHE = "timer-v1";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+// Les données (donnees.php, GitHub) ne passent jamais par le cache.
+const CACHE = "timer-v2";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
+  "polices/fredoka-600.woff2", "polices/fraunces-400-italique.woff2", "polices/work-sans-400.woff2", "polices/work-sans-500.woff2", "polices/work-sans-600.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,7 +20,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.hostname === "api.github.com") return;
+  if (url.hostname === "api.github.com" || url.pathname.endsWith(".php")) return;
 
   // Pages et fichiers de l'app : réseau d'abord (pour les mises à jour), cache si hors ligne.
   if (url.origin === self.location.origin) {
@@ -30,16 +31,6 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
-    );
-    return;
-  }
-
-  // Polices Google : cache d'abord.
-  if (url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com")) {
-    e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res;
-      }))
     );
   }
 });

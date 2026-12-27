@@ -10,12 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="Timer">
 <title>Timer</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<!-- Image intégrée : iOS refuse de la télécharger à part quand le certificat est celui du NAS. -->
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Fraunces:ital,wght@1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url(polices/fredoka-600.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap; src: url(polices/fraunces-400-italique.woff2) format("woff2"); }
+  @font-face { font-family: "Work Sans"; font-weight: 400; font-display: swap; src: url(polices/work-sans-400.woff2) format("woff2"); }
+  @font-face { font-family: "Work Sans"; font-weight: 500; font-display: swap; src: url(polices/work-sans-500.woff2) format("woff2"); }
+  @font-face { font-family: "Work Sans"; font-weight: 600; font-display: swap; src: url(polices/work-sans-600.woff2) format("woff2"); }
   :root {
     --bg: #1F2226;
     --surface: #282C31;
@@ -50,7 +53,9 @@
     background: var(--bg);
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   }
-  .brand { display: flex; flex-direction: column; }
+  .brand { display: flex; flex-direction: column; flex: 1; }
+  retour-accueil { align-self: center; }
+  textarea { width: 100%; min-height: 90px; background: var(--bg); color: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; }
   .wordmark { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--teal); font-size: 13px; letter-spacing: .02em; }
   .brand h1 { font-size: 26px; line-height: 1.1; }
   .sync { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 6px 0; }
@@ -232,6 +237,7 @@
 </head>
 <body>
 <header>
+  <retour-accueil hidden></retour-accueil>
   <div class="brand">
     <span class="wordmark">harmonie games</span>
     <h1>Timer</h1>
@@ -253,6 +259,9 @@
 
 /* ---------- Stockage local (config + cache hors ligne) ---------- */
 const K = { config: "ct.config", data: "ct.data", dirty: "ct.dirty", selected: "ct.selected", lastSync: "ct.lastSync", ideaCount: "ct.ideaCount", ideaMood: "ct.ideaMood", longDismissed: "ct.longDismissed", statsPeriod: "ct.statsPeriod" };
+// Sur le NAS, les données vont dans donnees.php, au nom de la personne connectée sur l'accueil. L'ancienne page GitHub garde la synchro d'avant, le temps du déménagement.
+const SUR_LE_NAS = !location.hostname.endsWith(".github.io");
+let profil = null; // sur le NAS : à qui sont les données de cet appareil
 const store = {
   get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -662,8 +671,32 @@ function generateIdeas(project, count, mood) {
   return [...out];
 }
 
-/* ---------- Synchro GitHub ---------- */
-const isConfigured = () => !!(config.owner && config.repo && config.token && config.path);
+/* ---------- Synchro avec le NAS ---------- */
+async function nasGet() {
+  const res = await fetch("donnees.php", { cache: "no-store" });
+  const d = await res.json().catch(() => null);
+  if (!d || d.erreur || !d.ok) throw new SyncError(d?.erreur || "Le NAS a rencontré une erreur.", res.status);
+  // Quelqu'un d'autre s'est connecté sur cet appareil : on repart de ses données à lui.
+  const avant = store.get("ct.profil", null);
+  if (avant !== null && avant !== d.profil) {
+    store.set(`ct.garde.${avant}`, data);
+    data = normalize(store.get(`ct.garde.${d.profil}`, null) || emptyData());
+    ui.selected = ui.projectId = ui.justStopped = ui.editSession = null; ui.view = "timer";
+    store.set(K.data, data);
+  }
+  profil = d.profil; store.set("ct.profil", profil);
+  return { data: d.data ? normalize(d.data) : null, sha: d.rev };
+}
+async function nasPut(content, rev) {
+  const res = await fetch("donnees.php", { method: "POST", headers: { "X-Timer": "1", "Content-Type": "application/json" }, body: JSON.stringify({ data: content, rev, profil }) });
+  const d = await res.json().catch(() => null);
+  if (d?.conflit) return { conflict: true };
+  if (!d?.ok) throw new SyncError(d?.erreur || "Le NAS a rencontré une erreur.", res.status);
+  return { conflict: false };
+}
+
+/* ---------- Synchro GitHub (ancienne page) ---------- */
+const isConfigured = () => SUR_LE_NAS || !!(config.owner && config.repo && config.token && config.path);
 function apiUrl() {
   const path = config.path.split("/").map(encodeURIComponent).join("/");
   return `https://api.github.com/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(config.repo)}/contents/${path}`;
@@ -703,7 +736,7 @@ function scheduleSync(delay = 700) {
 function setSyncState(state, error = "") {
   ui.syncState = state; ui.syncError = error;
   const el = document.getElementById("sync");
-  const labels = { local: "Local", sync: "Synchro…", ok: "Synchronisé", error: "Erreur", offline: "Hors ligne" };
+  const labels = { local: "Local", sync: "Synchro…", ok: SUR_LE_NAS ? "Sur le NAS" : "Synchronisé", error: "Erreur", offline: "Hors ligne" };
   el.dataset.state = state;
   document.getElementById("sync-label").textContent = labels[state] || state;
   const line = document.getElementById("status-line");
@@ -728,12 +761,12 @@ async function sync() {
   try {
     let done = false;
     for (let attempt = 0; attempt < 4 && !done; attempt++) {
-      const remote = await ghGet();
+      const remote = await (SUR_LE_NAS ? nasGet : ghGet)();
       const merged = remote.data ? merge(remote.data, data) : normalize(data);
       if (remote.data && canonical(merged) === canonical(remote.data)) {
         done = true;
       } else {
-        const r = await ghPut(merged, remote.sha);
+        const r = await (SUR_LE_NAS ? nasPut : ghPut)(merged, remote.sha);
         if (!r.conflict) done = true;
       }
       if (done) {
@@ -749,7 +782,7 @@ async function sync() {
     render();
   } catch (e) {
     if (e instanceof SyncError) setSyncState("error", e.message);
-    else setSyncState("offline", "Pas de connexion : les changements seront envoyés au retour du réseau.");
+    else setSyncState("offline", SUR_LE_NAS ? "Le NAS ne répond pas : tes changements partiront dès qu'il sera joignable." : "Pas de connexion : les changements seront envoyés au retour du réseau.");
   } finally {
     syncing = false;
     if (syncAgain) { syncAgain = false; scheduleSync(300); }
@@ -1077,7 +1110,29 @@ function viewStats() {
 
 function viewSettings() {
   const statusText = settingsStatusText();
+  const nb = `${liveProjects().length} projet(s), ${data.sessions.filter((s) => !s.deleted).length} session(s).`;
+  if (SUR_LE_NAS) return `
+    <div class="card stack">
+      <h3>Tes données</h3>
+      <p class="help">${nb} Elles sont enregistrées sur ton NAS, avec une copie par jour d'utilisation. Sans réseau, tout reste sur cet appareil et part dès que possible.</p>
+      <p id="status-line" class="status-line ${ui.syncState === "error" || ui.syncState === "offline" ? "error" : ""}">${esc(statusText)}</p>
+      <div class="row">
+        <button class="btn ghost" data-action="sync-now">Synchroniser</button>
+        <button class="btn ghost" data-action="export">Exporter le JSON</button>
+      </div>
+    </div>
+    <form class="card stack" data-form="import" style="margin-top:14px">
+      <h3>Reprendre l'ancien Timer</h3>
+      <p class="help">Dans l'ancienne app, ouvre Réglages, touche « Copier mes données », puis colle-les ici. Tu peux recommencer sans créer de doublon.</p>
+      <textarea id="import-json" name="json" aria-label="Données de l'ancien Timer" placeholder="Colle ici" autocapitalize="off" autocorrect="off" spellcheck="false" required></textarea>
+      <button class="btn full" type="submit">Reprendre ces données</button>
+    </form>`;
   return `
+    <div class="card stack" style="margin-bottom:14px">
+      <h3>Timer déménage sur le NAS</h3>
+      <p class="help">${nb} Copie tes données ici, puis colle-les dans les Réglages du Timer du NAS.</p>
+      <button class="btn full" data-action="copy-data">Copier mes données</button>
+    </div>
     <form class="card stack" data-form="settings" autocomplete="off">
       <h3>Stockage GitHub</h3>
       <p class="help">Les données sont enregistrées dans un fichier JSON d'un dépôt GitHub privé. Chaque modification crée un commit : l'historique sert de sauvegarde.</p>
@@ -1092,7 +1147,7 @@ function viewSettings() {
     </form>
     <div class="section-title">Données</div>
     <div class="card stack">
-      <p class="help" style="margin:0">${liveProjects().length} projet(s), ${data.sessions.filter((s) => !s.deleted).length} session(s).</p>
+      <p class="help" style="margin:0">${nb}</p>
       <div class="row">
         <button class="btn ghost" data-action="sync-now">Synchroniser</button>
         <button class="btn ghost" data-action="export">Exporter le JSON</button>
@@ -1205,6 +1260,9 @@ document.addEventListener("click", (e) => {
     case "edit-session": ui.editSession = ui.editSession === id ? null : id; render(); break;
     case "delete-session": if (confirm("Supprimer cette session ?")) { ui.editSession = null; updateSession(id, { deleted: true }); } break;
     case "sync-now": if (!isConfigured()) { ui.view = "settings"; render(); } else sync(); break;
+    case "copy-data":
+      navigator.clipboard.writeText(JSON.stringify(data)).then(() => toast("Données copiées"), () => toast("Copie impossible : utilise Exporter le JSON"));
+      break;
     case "export": {
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -1259,6 +1317,19 @@ document.addEventListener("submit", (e) => {
       stopTimer(end);
       break;
     }
+    case "import": {
+      let d = null;
+      try { d = JSON.parse(fd.get("json").toString()); } catch {}
+      if (!d || !Array.isArray(d.projects) || !Array.isArray(d.sessions)) { toast("Ce ne sont pas des données du Timer"); return; }
+      const valides = { ...d, projects: d.projects.filter((x) => x && typeof x.id === "string"), sessions: d.sessions.filter((x) => x && typeof x.id === "string" && Number.isFinite(x.start) && Number.isFinite(x.end)) };
+      data = merge(data, valides);
+      f.reset();
+      ui.view = "projects"; ui.filter = "active";
+      commit();
+      const np = valides.projects.filter((x) => !x.deleted).length, ns = valides.sessions.filter((x) => !x.deleted).length;
+      toast(`Repris : ${np} projet${np > 1 ? "s" : ""}, ${ns} session${ns > 1 ? "s" : ""}`);
+      break;
+    }
     case "settings": {
       config = {
         owner: fd.get("owner").toString().trim(),
@@ -1292,8 +1363,22 @@ window.addEventListener("online", () => scheduleSync(100));
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
+/* Lien direct vers un projet, depuis la recherche de l'accueil */
+let vise = SUR_LE_NAS ? decodeURIComponent(location.hash.match(/^#p=([\w%-]+)$/)?.[1] || "") : "";
+function ouvrirVise() {
+  if (!vise || !getProject(vise)) return;
+  ui.view = "project"; ui.projectId = vise; vise = "";
+  history.replaceState(null, "", location.pathname + location.search);
+}
+if (SUR_LE_NAS) {
+  const s = document.createElement("script");
+  s.src = "../accueil/retour.js";
+  s.onload = () => { document.querySelector("retour-accueil").hidden = false; };
+  document.head.append(s);
+}
+ouvrirVise();
 render();
-if (isConfigured()) sync(); else setSyncState("local");
+if (isConfigured()) sync().then(() => { if (vise) { ouvrirVise(); render(); } }); else setSyncState("local");
 </script>
 </body>
 </html>
